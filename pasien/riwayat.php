@@ -34,6 +34,7 @@ unset($_SESSION['booking_message'], $_SESSION['booking_message_type']);
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Booking – Klinik Kita</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -88,6 +89,7 @@ unset($_SESSION['booking_message'], $_SESSION['booking_message_type']);
         </div>
 
         <div class="table-card">
+            <p class="table-scroll-hint">← Geser ke kanan untuk melihat kolom lainnya →</p>
             <?php if (mysqli_num_rows($riwayat) > 0): ?>
             <table>
                 <thead>

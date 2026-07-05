@@ -15,27 +15,17 @@ if (isset($_SESSION['user_id'])) {
     <title>Klinik Kita - Layanan Kesehatan Digital</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <style>
-        /* Khusus halaman depan agar lebih menonjol */
-        .hero {
-            padding: 120px 5%; display: flex; align-items: center; justify-content: space-between; gap: 60px; min-height: calc(100vh - 76px);
-        }
-        .hero-text h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1.5px; }
-        .hero-text h1 span { background: linear-gradient(135deg, var(--primary), var(--secondary)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-text p { font-size: 18px; color: var(--text-muted); margin-bottom: 40px; max-width: 500px; font-weight: 500; }
-        .section { padding: 100px 5%; }
-        .section-title { font-size: 36px; font-weight: 800; text-align: center; margin-bottom: 16px; letter-spacing: -0.5px; }
-        .section-subtitle { font-size: 18px; color: var(--text-muted); text-align: center; margin-bottom: 64px; }
-        .footer { background: var(--glass-bg); backdrop-filter: blur(24px); border-top: 1px solid var(--glass-border); padding: 32px 5%; text-align: center; font-weight: 600; color: var(--text-muted); }
-    </style>
 </head>
 <body>
 
-<nav class="navbar">
+<nav class="navbar" id="siteNavbar">
     <a href="index.php" class="navbar-brand">
         <div class="logo"><i class="ph-bold ph-heartbeat"></i></div>
         <span>Klinik Kita</span>
     </a>
+    <button type="button" class="navbar-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="siteNavbar">
+        <i class="ph-bold ph-list"></i>
+    </button>
     <ul class="navbar-menu">
         <li><a href="#beranda">Beranda</a></li>
         <li><a href="#dokter">Dokter Spesialis</a></li>
@@ -46,6 +36,32 @@ if (isset($_SESSION['user_id'])) {
         <a href="auth/register.php" class="btn btn-primary">Daftar <i class="ph-bold ph-arrow-right"></i></a>
     </div>
 </nav>
+
+<script>
+    // Toggle menu mobile (hamburger) — cukup toggle class di <nav>, tanpa wrapper tambahan
+    (function () {
+        var navbar = document.getElementById('siteNavbar');
+        var toggle = document.getElementById('navToggle');
+        if (!navbar || !toggle) return;
+
+        function setOpen(isOpen) {
+            navbar.classList.toggle('nav-open', isOpen);
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            toggle.innerHTML = isOpen
+                ? '<i class="ph-bold ph-x"></i>'
+                : '<i class="ph-bold ph-list"></i>';
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(!navbar.classList.contains('nav-open'));
+        });
+
+        // Tutup menu otomatis saat salah satu link diklik
+        navbar.querySelectorAll('.navbar-menu a, .navbar-actions a').forEach(function (link) {
+            link.addEventListener('click', function () { setOpen(false); });
+        });
+    })();
+</script>
 
 <section class="hero" id="beranda">
     <div class="hero-text">

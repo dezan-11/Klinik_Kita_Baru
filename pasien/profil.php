@@ -51,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Saya – Klinik Kita</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -102,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="alert alert-success"><?= $success ?></div>
         <?php endif; ?>
 
-        <div style="display:grid;grid-template-columns:1fr 2fr;gap:24px;">
+        <div class="profile-layout">
 
             <!-- KARTU PROFIL -->
             <div class="table-card" style="text-align:center;padding:32px;">
@@ -124,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="table-card">
                 <h3 style="margin-bottom:20px;">Edit Profil</h3>
                 <form method="POST">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="profile-form-grid">
                         <div class="form-group">
                             <label>Nama Lengkap *</label>
                             <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" required>

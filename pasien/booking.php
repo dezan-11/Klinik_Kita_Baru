@@ -162,7 +162,7 @@ if ($selected_doctor) {
                 <!-- STEP 1: Pilih Dokter -->
                 <div style="margin-bottom:24px;">
                     <h3 style="margin-bottom:16px;">Step 1 – Pilih Dokter</h3>
-                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+                    <div class="doctor-select-grid">
                         <?php
                         $dokter_list = [];
                         mysqli_data_seek($dokters, 0);
@@ -174,19 +174,17 @@ if ($selected_doctor) {
                             <input type="radio" name="doctor_id" value="<?= $d['id'] ?>" 
                                    <?= $isSelected ? 'checked' : '' ?>
                                    onchange="this.form.submit()" style="display:none;">
-                            <div style="border:2px solid <?= $isSelected ? '#0d9488' : '#e5e7eb' ?>;
-                                        background:<?= $isSelected ? '#f0fdfa' : 'white' ?>;
-                                        border-radius:12px;padding:16px;text-align:center;transition:all 0.2s;">
-                                <div style="width:48px;height:48px;border-radius:50%;background:#ccfbf1;
-                                            margin:0 auto 10px;display:flex;align-items:center;
-                                            justify-content:center;font-size:18px;font-weight:bold;color:#0d9488;">
+                            <div class="doctor-select-card<?= $isSelected ? ' is-selected' : '' ?>">
+                                <div class="doctor-select-avatar">
                                     <?= strtoupper(substr($d['name'], 4, 1)) ?>
                                 </div>
-                                <div style="font-size:13px;font-weight:600;color:#111827;"><?= htmlspecialchars($d['name']) ?></div>
-                                <div style="font-size:12px;color:#6b7280;margin-top:2px;"><?= htmlspecialchars($d['specialization']) ?></div>
-                                <?php if ($isSelected): ?>
-                                <div style="margin-top:8px;font-size:11px;background:#0d9488;color:white;padding:3px 10px;border-radius:20px;display:inline-block;">✓ Terpilih</div>
-                                <?php endif; ?>
+                                <div>
+                                    <div class="doctor-select-name"><?= htmlspecialchars($d['name']) ?></div>
+                                    <div class="doctor-select-spec"><?= htmlspecialchars($d['specialization']) ?></div>
+                                    <?php if ($isSelected): ?>
+                                    <div class="doctor-select-badge">✓ Terpilih</div>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         </label>
                         <?php endwhile; ?>
